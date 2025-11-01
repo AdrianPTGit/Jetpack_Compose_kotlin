@@ -1,6 +1,6 @@
 package com.example.appnavegacion.ui.pantallas
 
-import android.R
+
 import android.R.attr.clickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -24,7 +24,9 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import coil.compose.rememberAsyncImagePainter
 import com.example.appnavegacion.data.RepositorioCasas
+import com.example.appnavegacion.R
 
 @Composable
 
@@ -52,11 +54,21 @@ fun pantallaGaleria(navController: NavController) {
                         .fillMaxWidth()
                         .padding(8.dp)
                 ) {
-                    Image(
-                        painter = painterResource(id = casa.imangenId),
-                        contentDescription = casa.nombre,
-                        modifier = Modifier.size(80.dp)
-                    )
+                    if(casa.imagenUri!=null) {
+                        Image(
+                           // painter = painterResource(id = casa.imangenId),
+                            painter = rememberAsyncImagePainter(casa.imagenUri),
+                            contentDescription = casa.nombre,
+                            modifier = Modifier.size(80.dp)
+                        )
+                    }else{
+                        Image(
+                            painter = painterResource(id = casa.imangenId?:R.drawable.casa1),
+                           // painter = rememberAsyncImagePainter(casa.imagenUri),
+                            contentDescription = casa.nombre,
+                            modifier = Modifier.size(80.dp)
+                        )
+                    }
                     Spacer(modifier = Modifier.padding(16.dp))
                     Column {
                         Text(casa.nombre, style = MaterialTheme.typography.titleMedium)

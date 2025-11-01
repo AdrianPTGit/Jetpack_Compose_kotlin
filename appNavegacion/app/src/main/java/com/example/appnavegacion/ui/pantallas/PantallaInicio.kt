@@ -56,6 +56,19 @@ fun pantallaInicio(navController:NavController){
             containerColor =  MaterialTheme.colorScheme.secondary//color fondo
         )) {Text("Sobre la app") }
 
+        Spacer(modifier = Modifier.height(16.dp)) // espacio en blanco
+
+        //boton sobre la app
+        Button(onClick = {
+
+            navController.navigate("formulario")
+
+        }, shape = RectangleShape,
+            colors = ButtonDefaults.buttonColors(
+                contentColor = MaterialTheme.colorScheme.onSecondary,//color letra
+                containerColor =  MaterialTheme.colorScheme.secondary//color fondo
+            )) {Text("Registrar nueva casa") }
+
     }//cierre Column
 
 }

@@ -19,6 +19,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.appnavegacion.data.Casa
 import com.example.appnavegacion.ui.pantallas.pantallaDetalleCasa
+import com.example.appnavegacion.ui.pantallas.pantallaFormulario
 import com.example.appnavegacion.ui.pantallas.pantallaGaleria
 import com.example.appnavegacion.ui.pantallas.pantallaInicio
 import com.example.appnavegacion.ui.pantallas.pantallaInfo
@@ -52,6 +53,7 @@ fun casasAPP(){
         composable("Inicio"){ pantallaInicio(navController) }
         composable ("Info"){ pantallaInfo(navController)}
         composable ("Galeria"){ pantallaGaleria(navController) }
+        composable ("FORMULARIO"){ pantallaFormulario(navController) }
         composable ("detalle/{id}", arguments = listOf(navArgument("id"){
             type= NavType.IntType
         })){

@@ -1,6 +1,7 @@
 package com.example.appnavegacion.ui.pantallas
 
 import androidx.compose.foundation.Image
+import com.example.appnavegacion.R
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -20,6 +21,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import coil.compose.rememberAsyncImagePainter
 import com.example.appnavegacion.data.RepositorioCasas
 
 @Composable
@@ -55,14 +57,22 @@ fun pantallaDetalleCasa(navController: NavController, id: Int) {
                 .height(300.dp),
             contentAlignment = Alignment.Center
         ) {
-            Image(
-                painter = painterResource(id = casa.imangenId),
-                contentDescription = casa.nombre
-            )
+            if(casa.imagenUri!=null) {
 
 
+                Image(
+                    painter = rememberAsyncImagePainter(casa.imagenUri),
+                    contentDescription = casa.nombre
+                )
 
-        }
+            } else{
+                Image(
+                    painter = painterResource(id=casa.imangenId?: R.drawable.casa1),
+                    //painter = rememberAsyncImagePainter(casa.imagenUri),
+                    contentDescription = casa.nombre
+                )
+            }
+            }
         Spacer(modifier = Modifier.height(20.dp))
 
         Text(casa.descricion, style = MaterialTheme.typography.titleMedium)
